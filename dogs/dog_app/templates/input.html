@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Ввод пород</title>
+  <style>
+    body { font-family: Arial; margin: 40px; }
+    input { padding: 10px; width: 300px; }
+    button { padding: 10px 20px; background: green; color: white; }
+  </style>
+</head>
+<body>
+<h1>фото собак</h1>
+
+<a href="/">← На главную</a>
+
+<form method="post" action="/photos/">
+  {% csrf_token %}
+  <p>Введите породы через запятую:</p>
+  <input type="text" name="breeds">
+  <button type="submit">Показать фото</button>
+</form>
+
+</body>
+</html>

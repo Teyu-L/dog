@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Список пород</title>
+  <style>
+    body { font-family: Arial; margin: 40px; }
+    .back { display: block; margin: 20px 0; }
+    .breeds { column-count: 3; }
+  </style>
+</head>
+<body>
+<h1>📋 Все породы собак</h1>
+
+<a href="/" class="back">← На главную</a>
+
+{% if error %}
+<p style="color: red;">{{ error }}</p>
+{% else %}
+<div class="breeds">
+  {% for breed in breeds %}
+  <div>{{ breed }}</div>
+  {% endfor %}
+</div>
+{% endif %}
+</body>
+</html>

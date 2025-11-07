@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Фото собак</title>
+  <style>
+    body { font-family: Arial; margin: 40px; }
+    .photo { margin: 20px 0; }
+    img { max-width: 300px; border: 2px solid #ddd; }
+    .error { color: red; }
+  </style>
+</head>
+<body>
+<h1>Фото собак</h1>
+
+<a href="/input/">← Назад к вводу</a>
+
+{% for result in results %}
+<div class="photo">
+  <h3>Порода: {{ result.breed }}</h3>
+
+  {% if result.error %}
+  <p class="error">{{ result.error }}</p>
+  {% else %}
+  <img src="{{ result.photo }}" alt="{{ result.breed }}">
+  {% endif %}
+</div>
+{% endfor %}
+<h3>В душе не чаю почему не грузит</h3>
+</body>
+</html>
